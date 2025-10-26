@@ -1,0 +1,342 @@
+/* 3. Diseño Específico: Paleta de colores y CSS personalizado con variables */
+:root {
+    --color-primary: #2C3E50; /* Azul Oscuro */
+    --color-secondary: #18BC9C; /* Verde Turquesa */
+    --color-accent: #F39C12; /* Naranja/Ámbar */
+    --color-light: #f8f9fa; /* Gris Claro */
+    --color-dark: #212529; /* Negro/Gris Oscuro */
+    --font-family-base: Arial, sans-serif;
+}
+
+body {
+    font-family: var(--font-family-base);
+    color: var(--color-dark);
+}
+
+/* Tipografía: Jerarquía clara */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+}
+
+.text-primary { color: var(--color-primary) !important; }
+.text-accent { color: var(--color-accent) !important; }
+.bg-primary { background-color: var(--color-primary) !important; }
+.btn-primary {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: white;
+}
+.btn-primary:hover {
+    background-color: #e08e0b; /* Tono más oscuro de acento */
+    border-color: #e08e0b;
+}
+.btn-whatsapp {
+    background-color: #25D366;
+    border-color: #25D366;
+    color: white;
+}
+.btn-whatsapp:hover {
+    background-color: #1DA851;
+    border-color: #1DA851;
+}
+
+/* 2. Estructura Obligatoria: Menú fijo superior responsivo */
+#mainNav {
+    background-color: var(--color-primary);
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    transition: padding-top 0.3s, padding-bottom 0.3s;
+}
+#mainNav .navbar-brand {
+    color: var(--color-secondary);
+    font-weight: 700;
+    transition: color 0.3s;
+}
+#mainNav .nav-link {
+    color: var(--color-light);
+    font-weight: 600;
+}
+#mainNav .nav-link:hover,
+#mainNav .nav-link:focus,
+#mainNav .nav-link.active {
+    color: var(--color-secondary);
+}
+
+/* 2. Sección Inicio: Banner */
+.masthead {
+    /* Imagen destacada (banner 100%) */
+    background-image: url('https://images.unsplash.com/photo-1583337130417-3346a1be7dee');
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+    background-position: center center;
+    background-size: cover;
+    padding-top: 10.5rem;
+    padding-bottom: 6rem;
+    text-align: center;
+    position: relative;
+}
+/* Overlay para mejorar legibilidad del texto */
+.masthead::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.4); /* Oscurecer imagen */
+}
+.masthead .container {
+    position: relative; /* Asegura que el contenido esté sobre el overlay */
+}
+.masthead-subheading {
+    font-size: 1.5rem;
+    font-style: italic;
+    line-height: 1.5rem;
+    margin-bottom: 25px;
+    color: rgba(255, 255, 255, 0.9);
+}
+.masthead-heading {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 3rem;
+    margin-bottom: 25px;
+    color: white;
+}
+
+/* Media Query para responsividad de banner (móvil) */
+@media (min-width: 992px) {
+    .masthead {
+        padding-top: 15rem;
+        padding-bottom: 12.5rem;
+    }
+    .masthead-heading {
+        font-size: 4.5rem;
+        line-height: 4.5rem;
+    }
+    .masthead-subheading {
+        font-size: 2.25rem;
+        line-height: 2.25rem;
+    }
+}
+
+/* Secciones generales */
+.page-section {
+    padding: 8rem 0;
+}
+.section-heading {
+    font-size: 2.5rem;
+    margin-top: 0;
+    margin-bottom: 1rem;
+    color: var(--color-primary);
+}
+.section-subheading {
+    font-size: 1.25rem;
+    font-style: italic;
+    margin-bottom: 4rem;
+}
+
+/* 2. Sección Servicios: Cards */
+.service-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid var(--color-light);
+}
+/* 3. Diseño Específico: Efectos hover en tarjetas */
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15) !important;
+}
+.service-card .fa-stack {
+    color: var(--color-secondary); /* Icono principal */
+}
+.service-card .fa-circle {
+    color: var(--color-primary); /* Fondo del icono */
+}
+/* 3. Diseño Específico: Imágenes responsive con object-fit: cover */
+.service-img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+/* 2. Sección Equipo: Perfiles */
+.team-member img {
+    border: 0.25rem solid var(--color-light);
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+}
+/* 3. Diseño Específico: Sombras en cards (Equipo) */
+.team-member {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+}
+/* 3. Diseño Específico: Efectos hover en tarjetas */
+.team-member:hover {
+    transform: scale(1.02);
+}
+
+/* 2. Sección Clientes: Carrusel y Cards */
+.client-img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 3px solid var(--color-primary);
+    object-fit: cover;
+}
+.testimonial-card {
+    background-color: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    border: 1px solid #dee2e6;
+}
+
+/* Animación de latido del corazón para la imagen del cliente */
+@keyframes heartBeat {
+    0% { transform: scale(1); }
+    15% { transform: scale(1.05); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.05); }
+    60% { transform: scale(1); }
+    100% { transform: scale(1); }
+}
+.heart-beat {
+    animation: heartBeat 2s infinite ease-in-out;
+}
+
+/* Borde Animado Arcoíris (para tarjetas de testimonios) */
+/* Usamos la técnica de pseudo-elemento para el borde animado */
+@keyframes rainbowBorder {
+    0% { border-color: red; }
+    16% { border-color: orange; }
+    33% { border-color: yellow; }
+    50% { border-color: green; }
+    66% { border-color: blue; }
+    83% { border-color: indigo; }
+    100% { border-color: violet; }
+}
+
+.border-animated {
+    position: relative;
+    border: 5px solid transparent; /* Oculta el borde real */
+    background-clip: padding-box;
+    overflow: hidden;
+}
+.border-animated::before {
+    content: '';
+    position: absolute;
+    top: -5px; bottom: -5px;
+    left: -5px; right: -5px;
+    z-index: -1;
+    background: linear-gradient(45deg, red, orange, yellow, green, blue, indigo, violet);
+    background-size: 600% 600%;
+    animation: rainbowBorder 8s ease infinite alternate;
+    opacity: 0.6; /* Sutilizar el efecto */
+    transition: opacity 0.3s;
+}
+.border-animated:hover::before {
+    opacity: 1;
+}
+
+/* Controladores de Carrusel Personalizados (fuera del card group) */
+.custom-carousel-control {
+    position: relative;
+    width: auto;
+    background-color: var(--color-primary);
+    margin: 0 10px;
+    padding: 10px;
+    border-radius: 5px;
+    opacity: 1;
+    transition: background-color 0.3s;
+}
+.custom-carousel-control:hover {
+    background-color: var(--color-secondary);
+}
+.carousel {
+    display: flex;
+    flex-direction: column;
+}
+.carousel-inner {
+    margin-bottom: 2rem;
+}
+
+/* 2. Sección Contacto: Tarjeta de Info y Formulario */
+/* Estilo para la tarjeta de contacto (fondo azul oscuro) */
+.contact-info-card {
+    background-color: var(--color-primary);
+    color: white; /* Por defecto, el texto dentro es blanco */
+    transition: transform 0.3s ease;
+}
+
+/* 🎯 NUEVA REGLA: Color para el número de teléfono */
+/* Usamos el color secundario (#18BC9C) para un alto contraste y mantener la identidad de marca */
+.contact-info-card .contact-phone {
+    color: var(--color-secondary) !important; /* El !important asegura que el color prevalezca sobre la clase 'text-primary' si estuviera aplicada */
+    font-weight: bold; /* Añadimos negrita para hacerlo más prominente */
+    transition: color 0.3s;
+}
+
+/* Estilo hover para el número */
+.contact-info-card .contact-phone:hover {
+    color: var(--color-accent) !important; /* Cambiamos a color de acento al pasar el ratón */
+}
+
+/* 🎯 NUEVA REGLA: Color para el texto del horario */
+/* Usamos blanco puro para maximizar la legibilidad del horario */
+.contact-info-card .contact-schedule {
+    color: white !important;
+    font-size: 1.1rem; /* Ligeramente más grande para destacar */
+}
+
+/* 4. Funcionalidades: Animación al hacer hover en tarjeta de contacto (Regla preexistente) */
+.contact-info-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.25) !important;
+}
+
+/* ... (el resto de style.css se mantiene igual) ... */
+
+/* 3. Diseño Específico: Sombras en cards y formulario */
+#contactForm {
+    background-color: var(--color-light);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+}
+.form-group input,
+.form-group textarea {
+    padding: 1.25rem 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid #ced4da;
+}
+.form-group-textarea {
+    height: 100%;
+}
+.form-group-textarea textarea {
+    height: 100%;
+    min-height: 10rem;
+}
+
+/* Footer */
+.footer {
+    background-color: var(--color-dark);
+    color: var(--color-light);
+}
+.btn-social {
+    color: white;
+    background-color: var(--color-secondary);
+    border-radius: 50%;
+    width: 2.5rem;
+    height: 2.5rem;
+    line-height: 2.5rem;
+    transition: background-color 0.3s;
+}
+.btn-social:hover {
+    background-color: var(--color-accent);
+}
+
+/* Media Query: Ajustes de responsividad */
+/* 4 cards por vista en carrusel, asegurando 1 por vista en móvil */
+@media (max-width: 767.98px) {
+    .row-cols-md-2 > * {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+}
